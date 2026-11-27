@@ -1,0 +1,73 @@
+#!/bin/sh
+
+mount -t devtmpfs devtmpfs /dev
+mount -t devpts none  /dev/pts
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+# exec /sbin/init
+
+echo "ramdisk-init: USB gadget ready; starting OpenWrt in RAM"
+set -eu
+
+G=/sys/kernel/config/usb_gadget/g_net
+
+fail1() {
+        echo "gadget: $*" >&2
+        exit 1
+}
+
+mkdir -p /sys/kernel/config
+if ! grep -qs ' /sys/kernel/config configfs ' /proc/mounts; then
+        mount -t configfs configfs /sys/kernel/config || fail1 "cannot mount configfs"
+fi
+
+if [ -f "$G/UDC" ] && [ -n "$(cat "$G/UDC")" ]; then
+        echo "gadget: already bound to $(cat "$G/UDC")"
+        exit 0
+fi
+
+mkdir -p "$G"
+echo 0x0200 > "$G/bcdUSB"
+echo 0x1a86 > "$G/idVendor"
+echo 0x5394 > "$G/idProduct"
+echo 0x0100 > "$G/bcdDevice"
+mkdir -p "$G/strings/0x409"
+echo "1234567890" > "$G/strings/0x409/serialnumber"
+echo "QinHeng Electronics" > "$G/strings/0x409/manufacturer"
+echo "USB Ethernet Adapter" > "$G/strings/0x409/product"
+mkdir -p "$G/configs/c.1/strings/0x409"
+echo "CDC NCM" > "$G/configs/c.1/strings/0x409/configuration"
+echo 250 > "$G/configs/c.1/MaxPower"
+
+mkdir -p "$G/functions/ncm.usb0"
+echo "00:fc:4f:8c:3d:c5" > "$G/functions/ncm.usb0/host_addr"
+echo "02:fc:4f:8c:3d:c5" > "$G/functions/ncm.usb0/dev_addr"
+if [ ! -L "$G/configs/c.1/ncm.usb0" ]; then
+        ln -s "$G/functions/ncm.usb0" "$G/configs/c.1/ncm.usb0"
+fi
+
+mkdir -p "$G/functions/ncm.usb1"
+echo "00:fc:4f:8c:3d:c6" > "$G/functions/ncm.usb1/host_addr"
+echo "02:fc:4f:8c:3d:c6" > "$G/functions/ncm.usb1/dev_addr"
+if [ ! -L "$G/configs/c.1/ncm.usb1" ]; then
+        ln -s "$G/functions/ncm.usb1" "$G/configs/c.1/ncm.usb1"
+fi
+
+udc=
+attempt=0
+while [ "$attempt" -lt 30 ]; do
+        for candidate in /sys/class/udc/*; do
+                [ -e "$candidate" ] || continue
+                udc=${candidate##*/}
+                break
+        done
+        [ -n "$udc" ] && break
+        sleep 1
+        attempt=$((attempt + 1))
+done
+[ -n "$udc" ] || fail1 "no USB device controller appeared within 30 seconds; check USB role and DTB"
+echo "$udc" > "$G/UDC" || fail1 "cannot bind NCM gadget to $udc"
+echo "gadget: NCM bound to $udc (1a86:5394)"
+
+exec /etc/preinit
+exec /sbin/init
