@@ -1,0 +1,106 @@
+diff --git a/dtb-5.15/msm8916-thwc-ufi001c.dts b/dtb-5.15/msm8916-thwc-ufi001c.dts
+index ffe8af7..a3ccc94 100644
+--- a/dtb-5.15/msm8916-thwc-ufi001c.dts
++++ b/dtb-5.15/msm8916-thwc-ufi001c.dts
+@@ -1702,46 +1702,15 @@
+ 				phandle = <0x8f>;
+ 			};
+ 
+-			button-default-state {
+-				function = "gpio";
+-				drive-strength = <0x02>;
+-				pins = "gpio37";
+-				bias-pull-down;
+-				phandle = <0x99>;
+-			};
+ 
+ 			gpio-leds-default-state {
+ 				function = "gpio";
+ 				drive-strength = <0x02>;
+ 				bias-disable;
+-				pins = "gpio20\0gpio21\0gpio22";
++				pins = "gpio8\0gpio9\0gpio10";
+ 				phandle = <0x9a>;
+ 			};
+ 
+-			sim-ctrl-default-state {
+-				phandle = <0x61>;
+-
+-				esim-sel-pins {
+-					pins = "gpio0\0gpio3";
+-					function = "gpio";
+-					bias-disable;
+-					output-low;
+-				};
+-
+-				sim-en-pins {
+-					pins = "gpio1";
+-					function = "gpio";
+-					bias-disable;
+-					output-low;
+-				};
+-
+-				sim-sel-pins {
+-					pins = "gpio2";
+-					function = "gpio";
+-					bias-disable;
+-					output-high;
+-				};
+-			};
+ 		};
+ 
+ 		clock-controller@1800000 {
+@@ -2697,7 +2666,7 @@
+ 				vddrfa-supply = <0x1d>;
+ 				vddpa-supply = <0x90>;
+ 				vdddig-supply = <0x5a>;
+-				compatible = "qcom,wcn3620";
++				compatible = "qcom,wcn3660b";
+ 			};
+ 
+ 			smd-edge {
+@@ -3023,19 +2992,6 @@
+ 		serial0 = "/soc@0/serial@78b0000";
+ 	};
+ 
+-	gpio-keys {
+-		compatible = "gpio-keys";
+-		pinctrl-0 = <0x99>;
+-		pinctrl-names = "default";
+-		label = "GPIO Buttons";
+-
+-		button-restart {
+-			label = "Restart";
+-			linux,code = <0x198>;
+-			gpios = <0x49 0x25 0x00>;
+-		};
+-	};
+-
+ 	leds {
+ 		compatible = "gpio-leds";
+ 		pinctrl-0 = <0x9a>;
+@@ -3045,21 +3001,21 @@
+ 			color = <0x01>;
+ 			default-state = "on";
+ 			function = "power";
+-			gpios = <0x49 0x16 0x00>;
++			gpios = <0x49 0x9 0x00>;
+ 		};
+ 
+ 		led-g {
+ 			color = <0x02>;
+ 			default-state = "off";
+ 			function = "wlan";
+-			gpios = <0x49 0x15 0x00>;
++			gpios = <0x49 0xa 0x00>;
+ 		};
+ 
+ 		led-b {
+ 			color = <0x03>;
+ 			default-state = "off";
+ 			function = "wan";
+-			gpios = <0x49 0x14 0x00>;
++			gpios = <0x49 0x8 0x00>;
+ 		};
+ 	};
+ };

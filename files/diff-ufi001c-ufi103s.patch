@@ -1,0 +1,13 @@
+diff --git a/dtb-5.15/msm8916-thwc-ufi001c.dts b/dtb-5.15/msm8916-thwc-ufi001c.dts
+index ffe8af7..c4ad35b 100644
+--- a/dtb-5.15/msm8916-thwc-ufi001c.dts
++++ b/dtb-5.15/msm8916-thwc-ufi001c.dts
+@@ -1714,7 +1714,7 @@
+ 				function = "gpio";
+ 				drive-strength = <0x02>;
+ 				bias-disable;
+-				pins = "gpio20\0gpio21\0gpio22";
++				pins = "gpio0", "gpio1", "gpio2", "gpio3", "gpio20\0gpio21\0gpio22";
+ 				phandle = <0x9a>;
+ 			};
+ 
