@@ -27,10 +27,11 @@ if [ -f "$G/UDC" ] && [ -n "$(cat "$G/UDC")" ]; then
 fi
 
 mkdir -p "$G"
+echo 0x1d6b > "$G/idVendor"
+echo 0x0104 > "$G/idProduct"
 echo 0x0200 > "$G/bcdUSB"
-echo 0x1a86 > "$G/idVendor"
-echo 0x5394 > "$G/idProduct"
 echo 0x0100 > "$G/bcdDevice"
+
 mkdir -p "$G/strings/0x409"
 echo "1234567890" > "$G/strings/0x409/serialnumber"
 echo "QinHeng Electronics" > "$G/strings/0x409/manufacturer"
@@ -46,11 +47,9 @@ if [ ! -L "$G/configs/c.1/ncm.usb0" ]; then
         ln -s "$G/functions/ncm.usb0" "$G/configs/c.1/ncm.usb0"
 fi
 
-mkdir -p "$G/functions/ncm.usb1"
-echo "00:fc:4f:8c:3d:c6" > "$G/functions/ncm.usb1/host_addr"
-echo "02:fc:4f:8c:3d:c6" > "$G/functions/ncm.usb1/dev_addr"
-if [ ! -L "$G/configs/c.1/ncm.usb1" ]; then
-        ln -s "$G/functions/ncm.usb1" "$G/configs/c.1/ncm.usb1"
+mkdir -p "$G/functions/acm.GS0"
+if [ ! -L "$G/configs/c.1/acm.GS0" ]; then
+        ln -s "$G/functions/acm.GS0" "$G/configs/c.1/acm.GS0"
 fi
 
 udc=

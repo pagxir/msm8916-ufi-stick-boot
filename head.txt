@@ -6,7 +6,7 @@ cat << EOF
 EOF
 
 cat << EOF|tr '\n' '\0'|xxd -o 0x40
-earlycon console=tty0 console=ttyGS0,115200 root=/dev/ram0 rootfstype=ext4 rdinit=/rdinit-mmc-root.sh
+earlycon console=tty0 console=ttyMSM0,115200 root=/dev/ram0 rootfstype=ext4 rdinit=/rdinit-mmc-root.sh
 EOF
 
 cat << EOF

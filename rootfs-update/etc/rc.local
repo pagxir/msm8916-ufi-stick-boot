@@ -1,0 +1,77 @@
+# Put your custom commands here that should be executed once
+# the system init finished. By default this file does nothing.
+
+
+# modprobe qcom_wcnss_pil
+# modprobe qcom_smd
+# modprobe wcn36xx
+
+echo "ramdisk-init: USB gadget ready; starting OpenWrt in RAM"
+set -eu
+
+G=/sys/kernel/config/usb_gadget/g_net
+
+fail1() {
+        echo "gadget: $*"
+        exit 1
+}
+
+echo mkdir -p /sys/kernel/config
+mkdir -p /sys/kernel/config
+if ! grep -qs ' /sys/kernel/config configfs ' /proc/mounts; then
+        mount -t configfs configfs /sys/kernel/config || fail1 "cannot mount configfs"
+fi
+
+if [ -f "$G/UDC" ] && [ -n "$(cat "$G/UDC")" ]; then
+        echo "gadget: already bound to $(cat "$G/UDC")"
+        exit 0
+fi
+
+echo call mkdir -p "$G"
+mkdir -p "$G"
+echo 0x0200 > "$G/bcdUSB"
+echo 0x1a86 > "$G/idVendor"
+echo 0x5394 > "$G/idProduct"
+echo 0x0100 > "$G/bcdDevice"
+mkdir -p "$G/strings/0x409"
+
+echo "1234567890" > "$G/strings/0x409/serialnumber"
+echo "QinHeng Electronics" > "$G/strings/0x409/manufacturer"
+echo "USB Ethernet Adapter" > "$G/strings/0x409/product"
+mkdir -p "$G/configs/c.1/strings/0x409"
+echo "CDC NCM" > "$G/configs/c.1/strings/0x409/configuration"
+echo 250 > "$G/configs/c.1/MaxPower"
+
+echo create usb0...
+mkdir -p "$G/functions/ncm.usb0"
+echo "00:fc:4f:8c:3d:c5" > "$G/functions/ncm.usb0/host_addr"
+echo "02:fc:4f:8c:3d:c5" > "$G/functions/ncm.usb0/dev_addr"
+if [ ! -L "$G/configs/c.1/ncm.usb0" ]; then
+        ln -s "$G/functions/ncm.usb0" "$G/configs/c.1/ncm.usb0"
+fi
+
+echo create usb1...
+mkdir -p "$G/functions/acm.GS0"
+if [ ! -L "$G/configs/c.1/acm.GS0" ]; then
+        ln -s "$G/functions/acm.GS0" "$G/configs/c.1/acm.GS0"
+fi
+
+echo check usb gadget...
+udc=
+attempt=0
+while [ "$attempt" -lt 30 ]; do
+        for candidate in /sys/class/udc/*; do
+                [ -e "$candidate" ] || continue
+                udc=${candidate##*/}
+                break
+        done
+        [ -n "$udc" ] && break
+        sleep 1
+        attempt=$((attempt + 1))
+done
+[ -n "$udc" ] || fail1 "no USB device controller appeared within 30 seconds; check USB role and DTB"
+echo "$udc" > "$G/UDC" || fail1 "cannot bind NCM gadget to $udc"
+echo "gadget: NCM bound to $udc (1a86:5394)"
+
+
+exit 0
