@@ -1,7 +1,13 @@
-diff --git a/dtb-5.15/msm8916-thwc-ufi001c.dts b/dtb-5.15/msm8916-thwc-ufi001c.dts
-index ffe8af7..a3ccc94 100644
---- a/dtb-5.15/msm8916-thwc-ufi001c.dts
-+++ b/dtb-5.15/msm8916-thwc-ufi001c.dts
+commit 46199964fc8a47b85ca83141b3f0695fcc3227b0
+Author: Your Name <you@example.com>
+Date:   Thu Dec 17 14:01:09 2026 +0000
+
+    fixed sp970 modem issue
+
+diff --git a/dtb-7.0/msm8916-thwc-ufi001c.dts b/dtb-7.0/msm8916-thwc-ufi001c.dts
+index ffe8af7..d661aa6 100644
+--- a/dtb-7.0/msm8916-thwc-ufi001c.dts
++++ b/dtb-7.0/msm8916-thwc-ufi001c.dts
 @@ -1702,46 +1702,15 @@
  				phandle = <0x8f>;
  			};
@@ -50,7 +56,16 @@ index ffe8af7..a3ccc94 100644
  		};
  
  		clock-controller@1800000 {
-@@ -2697,7 +2666,7 @@
+@@ -2224,8 +2193,6 @@
+ 			qcom,halt-regs = <0x14 0x18000 0x19000 0x1a000>;
+ 			status = "okay";
+ 			pll-supply = <0x60>;
+-			pinctrl-0 = <0x61>;
+-			pinctrl-names = "default";
+ 
+ 			mba {
+ 				memory-region = <0x62>;
+@@ -2697,7 +2664,7 @@
  				vddrfa-supply = <0x1d>;
  				vddpa-supply = <0x90>;
  				vdddig-supply = <0x5a>;
@@ -59,7 +74,7 @@ index ffe8af7..a3ccc94 100644
  			};
  
  			smd-edge {
-@@ -3023,19 +2992,6 @@
+@@ -3023,19 +2990,6 @@
  		serial0 = "/soc@0/serial@78b0000";
  	};
  
@@ -79,7 +94,7 @@ index ffe8af7..a3ccc94 100644
  	leds {
  		compatible = "gpio-leds";
  		pinctrl-0 = <0x9a>;
-@@ -3045,21 +3001,21 @@
+@@ -3045,21 +2999,21 @@
  			color = <0x01>;
  			default-state = "on";
  			function = "power";

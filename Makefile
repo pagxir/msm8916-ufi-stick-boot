@@ -76,6 +76,7 @@ generic-5.15/ramdisk.cpio.gz: files/openwrt-25.12.6.tar.gz
 	(cd generic-5.15/ramdisk && sudo tar xzf - lib/modules/5.15.0-handsomekernel/) < files/linux-5.15-handsomekernel.tar.gz 
 	(cd generic-5.15/ramdisk && cat etc/modules-boot.d/* etc/modules.d/*)|sed 's/ .*//'| \
 (cd generic-5.15/ramdisk/lib/modules/5.15.0-handsomekernel/; while read f; do sudo find * -name $${f}.ko -exec ln -s {} . \; ; done;)
+	(cd rootfs-update/; tar cf - *)|(cd  generic-7.0/ramdisk/; sudo tar xf - )
 	(cd generic-5.15/ramdisk && sudo find *|sudo cpio -o -Hnewc) | gzip > $@
 
 boot.img-7.0-latest-ufi103sv2: head.img generic-7.0/zkernel-dtb-ufi103sv2 generic-7.0/ramdisk.cpio.gz
@@ -94,6 +95,7 @@ generic-7.0/ramdisk.cpio.gz: files/openwrt-25.12.6.tar.gz
 	(cd generic-7.0/ramdisk && sudo tar xzf - lib/modules/7.0.0-latest/) < files/linux-7.0.0-latest.tar.gz
 	(cd generic-7.0/ramdisk && cat etc/modules-boot.d/* etc/modules.d/*)|sed 's/ .*//'| \
 (cd generic-7.0/ramdisk/lib/modules/7.0.0-latest/; while read f; do sudo find * -name $${f}.ko -exec ln -s {} . \; ; done;)
+	(cd rootfs-update/; tar cf - *)|(cd  generic-7.0/ramdisk/; sudo tar xf - )
 	(cd generic-7.0/ramdisk && sudo find *|sudo cpio -o -Hnewc) | gzip > $@
 
 boot.img-7.0-latest-sp970v13: head.img generic-7.0/zkernel-dtb-sp970v13 generic-7.0/ramdisk.cpio.gz

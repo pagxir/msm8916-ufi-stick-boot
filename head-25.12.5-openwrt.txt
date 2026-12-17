@@ -6,6 +6,9 @@ cat << EOF
 EOF
 
 echo -n earlycon console=tty0 console=ttyMSM0,115200 rdinit=/usb-gadget-initrc|xxd -o 0x40
+cat << EOF|tr '\n' '\0' | xxd -o 0x40
+earlycon 
+EOF
 
 cat << EOF
 00000240: 0a02 59ea fa58 0f25 e681 c4c5 4897 626a  ..Y..X.%....H.bj
