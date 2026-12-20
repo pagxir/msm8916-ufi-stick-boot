@@ -1787,7 +1787,7 @@
 				function = "gpio";
 				drive-strength = <0x02>;
 				bias-disable;
-				pins = "gpio6\0gpio7\0gpio8";
+				pins = "gpio6\0gpio7\0gpio28";
 				phandle = <0xaf>;
 			};
 		};
@@ -3160,7 +3160,7 @@
 			color = <0x03>;
 			default-state = "off";
 			function = "wlan";
-			gpios = <0x4f 0x08 0x00>;
+			gpios = <0x4f 0x1c 0x00>;
 		};
 	};
 };

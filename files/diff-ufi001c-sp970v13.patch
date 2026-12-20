@@ -115,7 +115,7 @@ index ffe8af7..d661aa6 100644
  			default-state = "off";
  			function = "wan";
 -			gpios = <0x49 0x14 0x00>;
-+			gpios = <0x49 0x8 0x00>;
++			gpios = <0x49 0x1c 0x00>;
  		};
  	};
  };
