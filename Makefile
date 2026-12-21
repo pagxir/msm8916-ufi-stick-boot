@@ -57,8 +57,6 @@ endef
 
 $(eval $(call DEVICE,sp970v13,sp970v13-uz801v3,yiming-uz801v3,uz801v3-sp970,uz801v3,device-sp970v13/dtb-uz801v3.dts))
 $(eval $(call DEVICE,ufi103sv2,ufi103sv2-uf02,generic-uf02,uf02-ufi103sv2,uf02,device-ufi103sv2/dtb-uf02.dts))
-$(eval $(call DEVICE,ufi103sv2,ufi103sv2-ufi001b,generic-ufi001b,ufi001b-ufi103sv2,ufi001b,device-ufi103sv2/dtb-ufi001b.dts))
-$(eval $(call DEVICE,ufi103sv2,ufi103sv2-ufi003-mb-v02,generic-ufi003-mb-v02,ufi003-mv-v02-ufi103sv2,ufi003-mb-v02,device-ufi103sv2/dtb-ufi003-mb-v02.dts))
 
 boot.img-5.15-handsome-ufi103sv2: head.img generic-5.15/zkernel-dtb-ufi103sv2 generic-5.15/ramdisk.cpio.gz
 	. ./build_boot_image.sh; build_boot_image $^ > $@
@@ -130,7 +128,10 @@ generic-7.0/dtb-sp970v13.dtb: files/linux-7.0.0-latest.tar.gz files/diff-ufi001c
 	patch -p2 < files/diff-ufi001c-sp970v13.patch
 	dtc -I dts -O dtb -o $@ msm8916-thwc-ufi001c.dts
 
-openwrt: boot.img-7.0-latest-ufi103sv2
-openwrt: boot.img-5.15-handsome-ufi103sv2
-openwrt: boot.img-7.0-latest-sp970v13
-openwrt: boot.img-5.15-handsome-sp970v13
+.PHONY: boot.img-5.15-handsome-ufi103sv2 boot.img-5.15-handsome-sp970v13 boot.img-ufi103sv2-uf02 boot.img-sp970v13-uz801v3
+
+sp970v13:  boot.img-5.15-handsome-sp970v13 boot.img-sp970v13-uz801v3 boot.img-7.0-latest-sp970v13
+ufi103sv2: boot.img-5.15-handsome-ufi103sv2 boot.img-ufi103sv2-uf02 boot.img-7.0-latest-ufi103sv2
+
+latest: boot.img-7.0-latest-ufi103sv2 boot.img-7.0-latest-sp970v13
+openwrt: boot.img-sp970v13-uz801v3 boot.img-ufi103sv2-uf02

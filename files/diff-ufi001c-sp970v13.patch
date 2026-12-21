@@ -25,7 +25,7 @@ index ffe8af7..d661aa6 100644
  				drive-strength = <0x02>;
  				bias-disable;
 -				pins = "gpio20\0gpio21\0gpio22";
-+				pins = "gpio8\0gpio9\0gpio10";
++				pins = "gpio28\0gpio9\0gpio10";
  				phandle = <0x9a>;
  			};
  

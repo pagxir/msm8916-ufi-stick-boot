@@ -3160,7 +3160,7 @@
 			color = <0x03>;
 			default-state = "off";
 			function = "wlan";
-			gpios = <0x4f 0x08 0x00>;
+			gpios = <0x4f 0x06 0x00>;
 		};
 	};
 };

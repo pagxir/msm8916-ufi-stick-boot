@@ -1787,7 +1787,7 @@
 				function = "gpio";
 				drive-strength = <0x02>;
 				bias-disable;
-				pins = "gpio6\0gpio7\0gpio28";
+				pins = "gpio9\0gpio10\0gpio28";
 				phandle = <0xaf>;
 			};
 		};
